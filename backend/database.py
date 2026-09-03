@@ -6,12 +6,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+
+# Fallback for LOCAL development only
+if not DATABASE_URL:
+    DATABASE_URL = "postgresql://postgres:saivardhan@localhost:5432/hospital_management"
+
+# Render gives "postgres://..." but SQLAlchemy needs "postgresql://..."
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
-
-
-if not DATABASE_URL:
-    raise ValueError("DATABASEURL is not set. Add it to your .env file.")
 
 engine = create_engine(DATABASE_URL, echo=False)
 Base = declarative_base()
