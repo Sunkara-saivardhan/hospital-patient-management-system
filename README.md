@@ -1,98 +1,45 @@
-# 🏥 Hospital Patient Management System
+# Hospital Patient Management System
 
-A full-stack Hospital Management System built using **FastAPI**, **PostgreSQL**, and **Streamlit**. This system allows managing Patients, Doctors, and Appointments through a live dashboard and complete CRUD operations.
+A FastAPI and Streamlit application for managing patients, doctors, and appointments.
 
----
+## Problem
 
-## 🔗 Live Links
+Keep scheduling and record management in one interface with a dashboard for record counts.
 
-| Component | Link |
-|---|---|
-| Frontend UI (Streamlit) | [frontend-ui-streamlit.onrender.com](https://frontend-ui-streamlit.onrender.com) |
-| Backend API (FastAPI) | [backend-api-0gj3.onrender.com](https://backend-api-0gj3.onrender.com) |
-| Database | PostgreSQL (cloud-hosted, managed by Render) |
+## Tech stack
 
----
+Python, FastAPI, PostgreSQL, SQLAlchemy, Streamlit
 
-## 🛠 Tech Stack
+## Features
 
-- **Backend:** Python, FastAPI, SQLAlchemy
-- **Database:** PostgreSQL (Cloud)
-- **Frontend:** Streamlit
-- **Deployment:** Render (Backend + Database), Streamlit Cloud (Frontend)
-- **Features:** RESTful API with Swagger docs, CORS enabled, full CRUD operations
+Create, view, update, and delete patients, doctors, and appointments. The API exposes interactive Swagger documentation.
 
----
+## Approach
 
-## ⚡ Features
+SQLAlchemy models persist records in PostgreSQL. Streamlit sends requests to the REST API.
 
-- ✅ **Patient Management** — Add, Update, Delete, View Patients
-- ✅ **Doctor Management** — Add, Update, Delete, View Doctors
-- ✅ **Appointment Management** — Schedule, Update, Cancel, View Appointments
-- ✅ **Dashboard** — Quick overview of total patients, doctors, and appointments
-- ✅ **Animations** — Balloons on add, snow on delete
-- ✅ **Swagger API Docs** — Interactive `/docs` endpoint for backend testing
+## Run locally
 
----
+Clone the repository and create a virtual environment.
 
-## 📌 Future Improvements
-
-- Authentication & Role-Based Access
-- JWT Security for the API
-- Docker deployment for easy setup
-- Admin dashboard analytics & charts
-- Payment / billing integration
-- Multi-user support
-
----
-
-## 🚀 How to Run Locally
-
-### 1️⃣ Clone the Repository
 ```bash
 git clone https://github.com/Sunkara-saivardhan/hospital-patient-management-system.git
 cd hospital-patient-management-system
-```
-
-### 2️⃣ Backend Setup
-```bash
+python -m venv .venv
+source .venv/bin/activate
 cd backend
-python -m venv env
-
-# Activate the virtual environment
-source env/bin/activate      # Linux/Mac
-.\env\Scripts\activate        # Windows
-
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-Open Swagger docs at: **http://127.0.0.1:8000/docs**
-
-### 3️⃣ Frontend Setup
-```bash
-cd ../frontend
-pip install -r requirements.txt
-```
-Update `API_URL` in `app.py` to point to your local backend:
-```python
-API_URL = "http://127.0.0.1:8000"
-```
-Run the Streamlit app:
-```bash
-streamlit run app.py
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload
 ```
 
----
+Set up a PostgreSQL database and configure the connection expected by `backend/database.py` in your local environment. Open `http://127.0.0.1:8000/docs`. In a second terminal, from the repo root, run `cd frontend`, `python -m pip install -r requirements.txt`, and `python -m streamlit run app.py`. For a fully local run, point the local frontend’s `API_URL` at `http://127.0.0.1:8000`. Use synthetic records in demos.
 
-## 💡 Notes
+## Project structure
 
-- Make sure the backend is running **before** opening the frontend.
-- All CRUD operations are fully functional.
-- Live deployment links make it easy to test without a local setup.
-- Success animations — balloons on add, snow on delete — for a better user experience.
+`backend/` holds the API, database layer, and schemas. `frontend/` holds the Streamlit dashboard. Each directory has a dependency manifest.
 
----
+## Screenshot
 
-## 📄 License
+<!-- Add a screenshot in docs/ or assets/ and link it here. -->
 
-This project is open-source and free to use.
+_Dashboard with synthetic records to be added._
